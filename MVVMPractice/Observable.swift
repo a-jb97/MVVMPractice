@@ -8,12 +8,12 @@
 import Foundation
 
 class Observable<T> {
-    private var action: (() -> Void)?
+    private var action: ((T) -> Void)?
     
     var value: T {
         didSet {
             print("Observable DidSet", value)
-            action?()
+            action?(value)
         }
     }
     
@@ -22,8 +22,8 @@ class Observable<T> {
         self.value = value
     }
     
-    func bind(action: @escaping () -> Void) {
-        action()
+    func bind(action: @escaping (T) -> Void) {
+        action(value)
         
         self.action = action
     }
