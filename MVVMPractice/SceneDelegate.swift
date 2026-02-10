@@ -13,10 +13,29 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-        // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
-        // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
-        // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
-        guard let _ = (scene as? UIWindowScene) else { return }
+        guard let windowScene = (scene as? UIWindowScene) else { return }
+        
+        window = UIWindow(windowScene: windowScene)
+        
+        let tabBarController = UITabBarController()
+        
+        let WordCountVC = WordCountViewController()
+        let currencyVC = CurrencyViewController()
+        let discountVC = DiscountViewController()
+        let passwordStrengthVC = PasswordStrengthViewController()
+        let bmiVC = BMIViewController()
+        
+        WordCountVC.tabBarItem = UITabBarItem(title: "WordCount", image: nil, tag: 0)
+        currencyVC.tabBarItem = UITabBarItem(title: "Currency", image: nil, tag: 1)
+        discountVC.tabBarItem = UITabBarItem(title: "Discount", image: nil, tag: 2)
+        passwordStrengthVC.tabBarItem = UITabBarItem(title: "Password", image: nil, tag: 3)
+        bmiVC.tabBarItem = UITabBarItem(title: "BMI", image: nil, tag: 4)
+        
+        tabBarController.viewControllers = [WordCountVC, currencyVC, discountVC, passwordStrengthVC, bmiVC]
+        
+        window?.rootViewController = UINavigationController(rootViewController: tabBarController)
+        
+        window?.makeKeyAndVisible()
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {
