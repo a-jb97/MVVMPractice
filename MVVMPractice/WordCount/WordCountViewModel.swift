@@ -14,7 +14,7 @@ final class WordCountViewModel {
     init() {
         print("WordCountViewModel init")
         
-        inputText.bind {
+        inputText.bind { _ in
             print(">>> inputText.bind")
             self.countText()
         }

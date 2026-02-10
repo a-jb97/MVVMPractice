@@ -8,15 +8,15 @@
 import Foundation
 
 final class CurrencyViewModel {
-    var inputAmountText = Observable<String?>("")
-    var buttonTap = Observable(())
+    var inputAmountText = Observable<String?>(nil)
     var outputResult = Observable("")
     
     init() {
         print("CurrencyViewModel init")
         
-        inputAmountText.bind {
+        inputAmountText.bind { _ in
             print(">>> inputAmountText.bind")
+            
             self.convertAmount()
         }
     }

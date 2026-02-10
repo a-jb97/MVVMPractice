@@ -9,7 +9,6 @@ import UIKit
 import SnapKit
 
 class CurrencyViewController: UIViewController {
-    
     private let exchangeRateLabel: UILabel = {
         let label = UILabel()
         label.text = "현재 환율: 1 USD = 1,350 KRW"
@@ -43,11 +42,17 @@ class CurrencyViewController: UIViewController {
         return label
     }()
     
+    let viewModel = CurrencyViewModel()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
         setupConstraints()
         setupActions()
+        
+        viewModel.outputResult.bind { [weak self] value in
+            self?.resultLabel.text = value
+        }
     }
      
     private func setupUI() {
@@ -57,7 +62,6 @@ class CurrencyViewController: UIViewController {
             view.addSubview($0)
         }
     }
-    
     private func setupConstraints() {
         exchangeRateLabel.snp.makeConstraints { make in
             make.top.equalTo(view.safeAreaLayoutGuide).offset(40)
@@ -81,20 +85,11 @@ class CurrencyViewController: UIViewController {
             make.leading.trailing.equalToSuperview().inset(20)
         }
     }
-    
     private func setupActions() {
         convertButton.addTarget(self, action: #selector(convertButtonTapped), for: .touchUpInside)
     }
      
     @objc private func convertButtonTapped() {
-        guard let amountText = amountTextField.text,
-              let amount = Double(amountText) else {
-            resultLabel.text = "올바른 금액을 입력해주세요"
-            return
-        }
-        
-        let exchangeRate = 1450.0 // 실제 환율 데이터로 대체 필요
-        let convertedAmount = amount / exchangeRate
-        resultLabel.text = String(format: "%.2f USD (약 $%.2f)", convertedAmount, convertedAmount)
+        viewModel.inputAmountText.value = amountTextField.text
     }
 }
