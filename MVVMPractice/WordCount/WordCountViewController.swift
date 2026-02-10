@@ -9,7 +9,6 @@ import UIKit
 import SnapKit
 
 class WordCountViewController: UIViewController {
-    
     private let textView: UITextView = {
         let textView = UITextView()
         textView.font = .systemFont(ofSize: 16)
@@ -19,7 +18,6 @@ class WordCountViewController: UIViewController {
         textView.textContainerInset = UIEdgeInsets(top: 12, left: 8, bottom: 12, right: 8)
         return textView
     }()
-    
     private let countLabel: UILabel = {
         let label = UILabel()
         label.text = "현재까지 0글자 작성중"
@@ -28,7 +26,9 @@ class WordCountViewController: UIViewController {
         label.textColor = .systemBlue
         return label
     }()
-     
+    
+    let viewModel = WordCountViewModel()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
@@ -43,7 +43,6 @@ class WordCountViewController: UIViewController {
             view.addSubview($0)
         }
     }
-    
     private func setupConstraints() {
         countLabel.snp.makeConstraints { make in
             make.top.equalTo(view.safeAreaLayoutGuide).offset(20)
@@ -57,14 +56,14 @@ class WordCountViewController: UIViewController {
             make.height.equalTo(view.snp.width)
         }
     }
-    
     private func setupTextView() {
         textView.delegate = self
     }
      
     private func updateCharacterCount() {
-        let count = textView.text.count
-        countLabel.text = "현재까지 \(count)글자 작성중"
+        viewModel.inputText.value = textView.text
+        
+        countLabel.text = "현재까지 \(viewModel.outputCount.value)글자 작성중"
     }
 }
  
