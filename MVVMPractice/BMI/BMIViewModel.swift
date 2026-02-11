@@ -8,8 +8,8 @@
 import UIKit
 
 class BMIViewModel {
-    var inputHeightText: Observable<String?> = Observable(nil)
-    var inputWeightText: Observable<String?> = Observable(nil)
+    var inputHeightText: Observable<String?> = Observable("")
+    var inputWeightText: Observable<String?> = Observable("")
     var outputText: Observable<String> = Observable("")
     var outputColor: Observable<UIColor> = Observable(.white)
     
